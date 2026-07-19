@@ -7,6 +7,8 @@ export interface Comet {
   changePct: number | null;
   isHalted: boolean;
   haltedAt: string | null;
+  /** Today's volume / float shares — how many times the whole float has turned over. Null if float is unknown. */
+  floatRotation: number | null;
 }
 
 export interface RvPoint {
@@ -47,6 +49,9 @@ const selectLatestHalt = db.prepare<
   [string],
   { halt_at: string; resumed_at: string | null }
 >("SELECT halt_at, resumed_at FROM halt_events WHERE sym = ? ORDER BY halt_at DESC LIMIT 1");
+const selectFloatShares = db.prepare<[string], { float_shares_m: number | null }>(
+  "SELECT float_shares_m FROM ticker_meta WHERE sym = ?"
+);
 const selectNews = db.prepare<
   [],
   { sym: string; headline: string; url: string; published_at: string }
@@ -66,6 +71,7 @@ export function getComets(now: Date = new Date()): Comet[] {
     if (latest.volume == null) continue;
 
     const halt = selectLatestHalt.get(sym);
+    const floatSharesM = selectFloatShares.get(sym)?.float_shares_m ?? null;
     comets.push({
       sym,
       volume: latest.volume,
@@ -73,6 +79,7 @@ export function getComets(now: Date = new Date()): Comet[] {
       changePct: latest.change_pct,
       isHalted: !!halt && !halt.resumed_at,
       haltedAt: halt && !halt.resumed_at ? halt.halt_at : null,
+      floatRotation: floatSharesM != null && floatSharesM > 0 ? latest.volume / (floatSharesM * 1_000_000) : null,
     });
   }
 

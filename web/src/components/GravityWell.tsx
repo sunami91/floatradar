@@ -16,52 +16,22 @@ function hexToRgb(hex: string): [number, number, number] {
 function rgbToHex([r, g, b]: [number, number, number]): string {
   return `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
 }
-/** Trend line for the last 30min of readings, stretched to fill the space between the ticker name
- * and its RV value — replaces a long "12x→15x→22x" arrow chain with something that reads at a
- * glance. viewBox + preserveAspectRatio="none" lets it flex-stretch to whatever width its
- * container gives it while vector-effect keeps the stroke a constant weight regardless. */
-function MiniSparkline({ values, color }: { values: number[]; color: string }) {
-  const w = 100;
-  const h = 12;
-  const max = Math.max(...values);
-  const min = Math.min(...values);
-  const range = Math.max(max - min, 1);
-  const points = values.map((v, i) => ({
-    x: (i / Math.max(values.length - 1, 1)) * w,
-    y: h - ((v - min) / range) * h,
-  }));
-  const pts = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-  return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      preserveAspectRatio="none"
-      style={{ display: "block", flex: "1 1 auto", minWidth: 24, height: 12, overflow: "visible" }}
-    >
-      <polyline
-        points={pts}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.3}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={0.85}
-        vectorEffect="non-scaling-stroke"
-      />
-      {points.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={1.1} fill={color} />
-      ))}
-    </svg>
-  );
-}
-
-function colorForRank(rank: number, total: number): string {
-  const t = total <= 1 ? 0 : rank / (total - 1);
+/** Hot (high) -> cold (low) at position `t` in [0,1] along the shared well-color ramp. */
+function colorAtT(t: number): string {
   const segments = WELL_STOPS.length - 1;
-  const seg = Math.min(segments - 1, Math.floor(t * segments));
+  const seg = Math.min(segments - 1, Math.max(0, Math.floor(t * segments)));
   const segT = t * segments - seg;
   const a = hexToRgb(WELL_STOPS[seg]);
   const b = hexToRgb(WELL_STOPS[seg + 1]);
   return rgbToHex([lerp(a[0], b[0], segT), lerp(a[1], b[1], segT), lerp(a[2], b[2], segT)]);
+}
+function colorForRank(rank: number, total: number): string {
+  return colorAtT(total <= 1 ? 0 : rank / (total - 1));
+}
+/** Same hot->cold ramp, but by a reading's own RV magnitude against the chart's shared max —
+ * used for the heat-block row so a ticker whose values never get very high stays visibly cool. */
+function colorForValue(v: number, maxV: number): string {
+  return colorAtT(maxV <= 0 ? 1 : 1 - Math.min(1, Math.max(0, v / maxV)));
 }
 
 interface PathBody {
@@ -71,6 +41,7 @@ interface PathBody {
   pts: { x: number; y: number }[];
   endpoint: { x: number; y: number };
   last30: number[];
+  heat10: number[];
   delta: number;
 }
 
@@ -114,6 +85,10 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
       const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
       // 6 buckets at 5min granularity = the last 30 minutes.
       const last30 = b.rvSeries.slice(-6).map((p) => p.rv);
+      // Exactly 10 blocks for the heat row — pad by repeating the earliest known reading if a
+      // freshly-discovered ticker doesn't have 10 buckets yet, so every row stays the same width.
+      const heat10 = b.rvSeries.slice(-10).map((p) => p.rv);
+      while (heat10.length < 10) heat10.unshift(heat10[0] ?? 0);
       return {
         sym: b.sym,
         color: colorForRank(rank, ranked.length),
@@ -121,6 +96,7 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
         pts,
         endpoint: pts[pts.length - 1],
         last30,
+        heat10,
         delta: last30.length > 1 ? last30[last30.length - 1] - last30[0] : 0,
       };
     });
@@ -213,15 +189,15 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
                 />
                 {/* Per-reading dots along the line — only for the hovered/selected series, so the
                     resting chart stays clean and they read as "here's exactly where each RV
-                    reading landed" rather than clutter. Same size as the resting endpoint dot. */}
+                    reading landed" rather than clutter. */}
                 {hoverSym === p.sym &&
                   p.pts.map((pt, pi) => (
-                    <circle key={pi} cx={pt.x} cy={pt.y} r={3.5} fill={p.color} />
+                    <circle key={pi} cx={pt.x} cy={pt.y} r={2} fill={p.color} />
                   ))}
-                {/* Endpoint dot: solid, always filled — the one dot that's never conditional on
-                    hover, so there's always a clear "current value" marker on the right edge. */}
+                {/* Endpoint dot: solid, always filled, same size as the per-reading dots above so
+                    the whole line reads as one consistent dot size. */}
                 <g transform={`translate(${p.endpoint.x}, ${p.endpoint.y})`}>
-                  <circle r={hoverSym === p.sym ? 4.5 : 3.5} fill={p.color} opacity={dimmed ? 0.35 : 1} style={{ transition: "opacity 150ms, r 150ms" }}>
+                  <circle r={2} fill={p.color} opacity={dimmed ? 0.35 : 1} style={{ transition: "opacity 150ms" }}>
                     <title>
                       {p.sym} · {p.last30.join(", ")}x
                     </title>
@@ -278,7 +254,7 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 w-full mt-2">
+      <div className="space-y-1.5 w-full mt-2">
         {paths.map((p) => {
           const current = p.last30[p.last30.length - 1];
           const selected = hoverSym === p.sym;
@@ -286,26 +262,36 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
           return (
             <div
               key={p.sym}
-              className="flex items-center gap-1.5 text-xs min-w-0"
+              className="flex items-center gap-2 text-xs"
               style={{ fontFamily: FONT_DATA, cursor: "pointer", opacity: dimmed ? 0.4 : 1, transition: "opacity 150ms" }}
               onMouseEnter={() => setHoverSym(p.sym)}
               onMouseLeave={() => setHoverSym(null)}
             >
-              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: p.color }} />
-              <span className="font-bold shrink-0" style={{ fontFamily: FONT_DISPLAY, color: C.text }}>
+              <span className="w-10 shrink-0 font-bold" style={{ fontFamily: FONT_DISPLAY, color: C.text }}>
                 {p.sym}
               </span>
-              <MiniSparkline values={p.last30} color={p.color} />
-              <span className="ml-auto shrink-0 font-bold" style={{ color: p.color }}>
-                {current}x
-              </span>
-              {/* Delta only shows on the selected ticker, right in the row — no separate callout. */}
-              {selected && p.delta !== 0 && (
-                <span className="shrink-0" style={{ color: p.delta > 0 ? C.good : C.critical }}>
-                  {p.delta > 0 ? "+" : ""}
-                  {p.delta}
-                </span>
-              )}
+              {/* Heat row — exactly 10 blocks, each one reading's own RV magnitude against the
+                  chart's shared hot->cold scale (not a per-row scale), so a consistently-quiet
+                  ticker stays visibly cool while a hot one lights up. The trailing value+delta
+                  live in a fixed-width box so a 3- vs 4-digit reading (or the delta appearing on
+                  select) never changes how much space is left for the blocks — otherwise every
+                  row's flex-1 grid ends up a slightly different width and the columns drift out
+                  of alignment with each other. */}
+              <div className="flex-1 flex gap-1">
+                {p.heat10.map((v, i) => (
+                  <div key={i} style={{ flex: 1, height: 5, borderRadius: 2, background: colorForValue(v, niceMaxRv) }} />
+                ))}
+              </div>
+              <div className="shrink-0 font-bold" style={{ width: 56, textAlign: "right", whiteSpace: "nowrap" }}>
+                <span style={{ color: p.color }}>{current}x</span>
+                {/* Delta only shows on the selected ticker, right in the row — no separate callout. */}
+                {selected && p.delta !== 0 && (
+                  <span className="ml-1" style={{ color: p.delta > 0 ? C.good : C.critical }}>
+                    {p.delta > 0 ? "+" : ""}
+                    {p.delta}
+                  </span>
+                )}
+              </div>
             </div>
           );
         })}

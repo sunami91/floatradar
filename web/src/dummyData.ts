@@ -28,6 +28,7 @@ function randomComets(): Comet[] {
       changePct: Number(randRange(-15, 40).toFixed(2)),
       isHalted,
       haltedAt: isHalted ? new Date(Date.now() - haltedMinAgo * 60_000).toISOString() : null,
+      floatRotation: Number(randRange(0.2, 4).toFixed(1)),
     };
   });
 }

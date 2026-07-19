@@ -62,6 +62,8 @@ export interface Comet {
   changePct: number | null;
   isHalted: boolean;
   haltedAt: string | null;
+  /** Today's volume / float shares — how many times the whole float has turned over. Null if float is unknown. */
+  floatRotation: number | null;
 }
 
 export interface RvPoint {

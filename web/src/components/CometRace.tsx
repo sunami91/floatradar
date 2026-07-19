@@ -33,6 +33,96 @@ function formatElapsed(ms: number): string {
   return `${mm}:${ss}`;
 }
 
+/**
+ * Float rotation — today's volume / float shares, i.e. how many times the whole float has turned
+ * over. Ranked hottest-first, colored on the same hot->cold scale as the lanes above. The bar
+ * splits into one segment per whole rotation (1x, 2x, 3x, ...) — like the gravity well's heat
+ * blocks — rather than one continuous fill, and the number of segments itself expands to whatever
+ * the hottest ticker actually reached, so a 3.6x day shows 4 segments (the last one 60% full)
+ * instead of clipping everything into a single 0-1x bar.
+ */
+function FloatRotationBars({
+  comets,
+  hoverSym,
+  setHoverSym,
+}: {
+  comets: Comet[];
+  hoverSym: string | null;
+  setHoverSym: (sym: string | null) => void;
+}) {
+  const rows = comets
+    .filter((c): c is Comet & { floatRotation: number } => c.floatRotation != null)
+    .map((c) => ({ sym: c.sym, rotation: c.floatRotation }))
+    .sort((a, b) => b.rotation - a.rotation);
+  if (rows.length === 0) return null;
+
+  const maxRotation = Math.max(1, ...rows.map((r) => r.rotation));
+  const numSegments = Math.max(1, Math.ceil(maxRotation));
+  const nameColW = 56;
+  const valueColW = 48;
+
+  return (
+    <div className="mt-4 pt-5" style={{ borderTop: `1px solid ${C.line}` }}>
+      <div className="text-xs mb-3" style={{ fontFamily: FONT_DATA, color: C.faint }}>
+        1x = full float traded
+      </div>
+
+      {/* One "Nx float" label per segment boundary. */}
+      <div className="relative h-4 mb-1" style={{ marginLeft: nameColW, marginRight: valueColW }}>
+        {Array.from({ length: numSegments }, (_, s) => (
+          <span
+            key={s}
+            className="absolute -translate-x-1/2 whitespace-nowrap text-xs"
+            style={{ left: `${((s + 1) / numSegments) * 100}%`, color: C.faint, fontFamily: FONT_DATA }}
+          >
+            {s + 1}x float
+          </span>
+        ))}
+      </div>
+
+      <div className="grid gap-y-1.5" style={{ gridTemplateColumns: `${nameColW}px 1fr ${valueColW}px` }}>
+        {rows.map((r, i) => {
+          const color = colorForRank(i, rows.length);
+          const dimmed = hoverSym != null && hoverSym !== r.sym;
+          const rowStyle: React.CSSProperties = {
+            opacity: dimmed ? 0.35 : 1,
+            transition: "opacity 150ms",
+            cursor: "pointer",
+          };
+          const enterLeave = {
+            onMouseEnter: () => setHoverSym(r.sym),
+            onMouseLeave: () => setHoverSym(null),
+          };
+          return (
+            <div key={r.sym} style={{ display: "contents" }}>
+              <span
+                className="text-xs font-bold text-right pr-2 self-center"
+                style={{ fontFamily: FONT_DISPLAY, fontSize: 13, color: C.text, ...rowStyle }}
+                {...enterLeave}
+              >
+                {r.sym}
+              </span>
+              <div className="flex gap-1 self-center" style={rowStyle} {...enterLeave}>
+                {Array.from({ length: numSegments }, (_, s) => {
+                  const fillFrac = Math.max(0, Math.min(1, r.rotation - s));
+                  return (
+                    <div key={s} className="relative flex-1 h-2 overflow-hidden" style={{ borderRadius: 2, background: C.line }}>
+                      <div className="absolute inset-y-0 left-0" style={{ width: `${fillFrac * 100}%`, borderRadius: 2, background: color }} />
+                    </div>
+                  );
+                })}
+              </div>
+              <span className="text-xs text-right self-center" style={{ fontFamily: FONT_DATA, color, ...rowStyle }} {...enterLeave}>
+                {r.rotation.toFixed(1)}x
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function IceShard({ size = 8, rotate = 0, opacity = 0.85 }: { size?: number; rotate?: number; opacity?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 10 10" style={{ transform: `rotate(${rotate}deg)`, display: "block" }}>
@@ -136,6 +226,7 @@ function CometRaceImpl({ comets }: { comets: Comet[] }) {
 
   const [nowTick, setNowTick] = useState(() => Date.now());
   const [shattering, setShattering] = useState<Set<string>>(new Set());
+  const [hoverSym, setHoverSym] = useState<string | null>(null);
   const prevHaltedRef = useRef<Map<string, boolean>>(new Map());
 
   useEffect(() => {
@@ -183,11 +274,23 @@ function CometRaceImpl({ comets }: { comets: Comet[] }) {
           const comet = { ...c, progress: c.volume / maxVolume };
           const color = colorForRank(i, top.length);
           const trailPct = Math.max(comet.progress * 96, 3);
+          const dimmed = hoverSym != null && hoverSym !== c.sym;
           return (
             <div
               key={c.sym}
               className="relative h-8 flex items-center rounded transition-colors duration-150 hover:bg-white/[0.03]"
-              style={{ borderBottom: `1px solid ${C.line}` }}
+              style={{
+                borderBottom: `1px solid ${C.line}`,
+                opacity: dimmed ? 0.4 : 1,
+                // Selecting a ticker from the float-rotation section below needs this row to look
+                // exactly as highlighted as a direct hover does — CSS :hover only fires for the
+                // element the mouse is physically over, so the shared-selection case needs the
+                // same background applied explicitly.
+                background: hoverSym === c.sym ? "rgba(255,255,255,0.03)" : undefined,
+                transition: "opacity 150ms, background-color 150ms",
+              }}
+              onMouseEnter={() => setHoverSym(c.sym)}
+              onMouseLeave={() => setHoverSym(null)}
             >
               <span className="w-14 shrink-0 text-xs font-bold text-right pr-2" style={{ fontFamily: FONT_DISPLAY, fontSize: 13, color: C.text }}>
                 {comet.sym}
@@ -257,17 +360,42 @@ function CometRaceImpl({ comets }: { comets: Comet[] }) {
                   {comet.isHalted && comet.haltedAt && <HaltRing haltedAt={comet.haltedAt} nowTick={nowTick} />}
 
                   {/* Comet head: solid, the same color as the trail's own leading edge so the two
-                      read as one continuous piece — no border to break that seam. Blink duration
-                      matches the sweep above so the flash syncs with the light-pass arriving. */}
+                      read as one continuous piece — no border to break that seam. Static at rest;
+                      only blinks (once per second) while this ticker is selected. */}
                   <div
-                    className={comet.isHalted ? "w-3 h-3 rounded-full relative z-10" : "fr-signal w-3 h-3 rounded-full relative z-10"}
+                    className={
+                      !comet.isHalted && hoverSym === c.sym
+                        ? "fr-signal w-3 h-3 rounded-full relative z-10"
+                        : "w-3 h-3 rounded-full relative z-10"
+                    }
                     style={{
                       background: comet.isHalted ? "#8fd6ff" : color,
                       boxShadow: comet.isHalted ? "0 0 3px #9fdcff" : `0 0 4px ${color}`,
-                      animationDuration: "7.2s",
-                      animationDelay: `${i * 0.22}s`,
+                      animationDuration: "1s",
                     }}
                   />
+
+                  {/* Selecting this ticker (from here or from the float-rotation section below)
+                      sends a shockwave out of the comet, same idea as a planet's shockwave in the
+                      gap-up galaxy — a ring expanding out of the highlighted point. */}
+                  {!comet.isHalted && hoverSym === c.sym && (
+                    <span
+                      className="absolute rounded-full animate-ping"
+                      style={{
+                        // animate-ping's own keyframe animates `transform` (scale) — setting the
+                        // centering via transform too would fight it (the animation wins, so the
+                        // ring loses its offset and ends up mis-centered, growing from beside the
+                        // comet instead of out of it). Centering via left/top in px sidesteps that
+                        // entirely, leaving transform free for the animation alone.
+                        left: "calc(50% - 6px)",
+                        top: "calc(50% - 6px)",
+                        width: 12,
+                        height: 12,
+                        border: `1.5px solid ${color}`,
+                        pointerEvents: "none",
+                      }}
+                    />
+                  )}
 
                   <AnimatePresence>{shattering.has(c.sym) && <ShatterBurst key="burst" />}</AnimatePresence>
 
@@ -295,6 +423,8 @@ function CometRaceImpl({ comets }: { comets: Comet[] }) {
           );
         })
       )}
+
+      <FloatRotationBars comets={top} hoverSym={hoverSym} setHoverSym={setHoverSym} />
     </div>
   );
 }
@@ -302,7 +432,14 @@ function CometRaceImpl({ comets }: { comets: Comet[] }) {
 function sameComets(a: Comet[], b: Comet[]): boolean {
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) {
-    if (a[i].sym !== b[i].sym || a[i].volume !== b[i].volume || a[i].isHalted !== b[i].isHalted || a[i].haltedAt !== b[i].haltedAt) return false;
+    if (
+      a[i].sym !== b[i].sym ||
+      a[i].volume !== b[i].volume ||
+      a[i].isHalted !== b[i].isHalted ||
+      a[i].haltedAt !== b[i].haltedAt ||
+      a[i].floatRotation !== b[i].floatRotation
+    )
+      return false;
   }
   return true;
 }
