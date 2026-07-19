@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Shared idle-animation keyframes, applied via className instead of a JS animation library.
+ * Plain CSS animations proved far more reliable than framer-motion/anime.js for continuous
+ * loops in this app — no ref timing, no effect re-binding, no "bound but never applied"
+ * failures, just a class the browser handles natively. Reserve JS-driven animation for
+ * one-shot, data-triggered effects (draw-ins, bursts) where a fixed keyframe loop can't work.
+ */
+@keyframes fr-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fr-wobble {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes fr-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes fr-twinkle {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+@keyframes fr-shockwave {
+  /* Animates the actual geometry (r, stroke-width), not `transform: scale` — scaling a stroked
+     circle scales its stroke right along with it, so the ring got THICKER as it expanded, the
+     opposite of a real shockwave. This shrinks the stroke as the radius grows the whole time, but
+     only fades opacity during the final stretch — roughly the last ring's worth of distance —
+     so it stays fully visible crossing the inner orbits and only dissolves right at the edge.
+     (The 82% waypoint sets only opacity; r/stroke-width keep interpolating smoothly straight
+     through it, since CSS keyframes track each property independently.) */
+  0% { r: var(--wave-r0, 20); stroke-width: var(--wave-sw0, 1.5); opacity: var(--wave-op, 0.5); }
+  82% { opacity: var(--wave-op, 0.5); }
+  100% { r: var(--wave-r1, 40); stroke-width: var(--wave-sw1, 0.25); opacity: 0; }
+}
+@keyframes fr-signal {
+  /* Traffic-light blink: the dot stays fully opaque at its normal color the whole time (never
+     transparent) and briefly flashes brighter — via `filter: brightness`, not opacity — every
+     few seconds, closer to an actual LED/traffic-light flash than a fade. */
+  0%, 78%, 100% { filter: brightness(1); }
+  88% { filter: brightness(1.9) saturate(1.3); }
+}
+@keyframes fr-sweep {
+  /* Travels from the comet head (right) back toward the tail (left). */
+  0% { background-position-x: -140%; }
+  100% { background-position-x: 160%; }
+}
+@keyframes fr-thrust {
+  0% { transform: translateX(0) scale(1); opacity: 0.9; }
+  100% { transform: translateX(-14px) scale(0.3); opacity: 0; }
+}
+@keyframes fr-textswap-a {
+  /* Two elements sharing the same spot, crossfading forever — used to alternate a planet's
+     ticker symbol and its score in the exact same spot instead of showing both at once. */
+  0%, 42% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes fr-textswap-b {
+  0%, 42% { opacity: 0; }
+  50%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/*
+ * Every rule below sets its own animation-duration as a fallback. Call sites normally override
+ * it inline for variety/staggering, but if one ever forgets, this keeps the element animating at
+ * a sane speed instead of silently defaulting to the CSS initial value (0s — which plays each
+ * iteration instantaneously and looks completely static, exactly the "not animated" bug class
+ * this whole file exists to avoid).
+ */
+.fr-spin { animation-name: fr-spin; animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.fr-wobble { animation-name: fr-wobble; animation-duration: 6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+/* Hovering anywhere on a planet system (the body or any of its moons) freezes the whole system —
+   wobble and every moon's spin together — while its hover-info panel is showing real numbers. */
+.planet-svg:hover .fr-spin,
+.planet-svg:hover .fr-wobble {
+  animation-play-state: paused;
+}
+.fr-blink { animation-name: fr-blink; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.fr-twinkle { animation-name: fr-twinkle; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.fr-shockwave { animation-name: fr-shockwave; animation-duration: 2.2s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+.fr-signal { animation-name: fr-signal; animation-duration: 3.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.fr-sweep { animation-name: fr-sweep; animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.fr-thrust { animation-name: fr-thrust; animation-duration: 0.65s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+.fr-textswap-a { animation-name: fr-textswap-a; animation-duration: 6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+.fr-textswap-b { animation-name: fr-textswap-b; animation-duration: 6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+/* Modern glass panel — much more transparent + a visible frosted sheen, replacing the old flat
+   solid panel. The previous version (0.55 alpha, faint border) barely read as "glass" at all.
+   Sharp corners (no radius) on purpose — deliberate contrast against the soft background. */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01) 40%), rgba(16, 20, 29, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Same glass treatment for edge chrome (sidebar, header) — no shadow since they sit flush
+   against the viewport, just the transparency + blur + sheen so they read as part of the same
+   glass layer as the content panels below them. */
+.glass-chrome {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 50%), rgba(16, 20, 29, 0.4);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+/*
+ * Combined 5-layer galaxy background (rendered by <GalaxyBackdrop/>, mounted once, fixed behind
+ * everything else in Shell). Each layer is a separate absolutely-positioned div/svg so they can
+ * be tuned independently:
+ *   1. bg-vignette   — near-black base + one off-center soft glow
+ *   2. bg-aurora      — blurred violet/teal/ember blobs pinned to the four corners only, faint
+ *   3. bg-stars-*      — three star layers (dense/dim, sparse/mid, rare/bright), each drifting at
+ *                        its own speed for a parallax feel
+ *   4. bg-linework (svg) — thin constellation lines + orbital arcs, very low opacity
+ *   5. bg-grain (svg)     — fine turbulence noise, blended over everything
+ */
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 75% at 32% 22%, rgba(45, 55, 95, 0.4), transparent 60%),
+    radial-gradient(ellipse 140% 120% at 50% 50%, transparent 35%, #05050a 82%);
+}
+
+@keyframes fr-aurora-drift {
+  0%, 100% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%; }
+  50% { background-position: 6% 4%, 94% 6%, 94% 96%, 6% 94%; }
+}
+.bg-aurora {
+  position: absolute;
+  inset: -8%;
+  /* Top-left was a much stronger, more saturated violet than the other three corners — softened
+     toward the app's own blue brand hue instead of a hot purple. */
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(88, 90, 180, 0.12), transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(45, 200, 190, 0.15), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(255, 110, 60, 0.15), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(57, 135, 229, 0.16), transparent 40%);
+  background-repeat: no-repeat;
+  filter: blur(50px);
+  animation: fr-aurora-drift 75s ease-in-out infinite;
+}
+
+/* Static (non-drifting) — a tiled repeating pattern that "drifts" via translate inevitably pops
+   stars in/out at its own tile seams as it scrolls, which is what read as "dots moving in and out
+   of frame" oddly. Left in place purely as a fixed backdrop texture; only the shooting stars
+   below actually travel. */
+.bg-stars { position: absolute; inset: 0; background-repeat: repeat; }
+.bg-stars-dense {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 34% 62%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 12%, #fff, transparent), radial-gradient(1px 1px at 76% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 82%, #fff, transparent), radial-gradient(1px 1px at 88% 28%, #fff, transparent),
+    radial-gradient(1px 1px at 46% 90%, #fff, transparent), radial-gradient(1px 1px at 8% 50%, #fff, transparent),
+    radial-gradient(1px 1px at 64% 68%, #fff, transparent), radial-gradient(1px 1px at 92% 78%, #fff, transparent);
+  background-size: 170px 170px;
+  opacity: 0.3;
+}
+.bg-stars-mid {
+  background-image:
+    radial-gradient(1.4px 1.4px at 20% 30%, #fff, transparent), radial-gradient(1.4px 1.4px at 65% 15%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 40% 70%, #fff, transparent), radial-gradient(1.4px 1.4px at 85% 55%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 10% 85%, #fff, transparent), radial-gradient(1.4px 1.4px at 55% 45%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 78% 90%, #fff, transparent);
+  background-size: 340px 340px;
+  opacity: 0.5;
+}
+.bg-stars-bright {
+  background-image:
+    radial-gradient(2px 2px at 25% 35%, #fff, transparent), radial-gradient(2px 2px at 70% 20%, #fff, transparent),
+    radial-gradient(2px 2px at 45% 75%, #fff, transparent), radial-gradient(2px 2px at 85% 60%, #fff, transparent);
+  background-size: 560px 560px;
+  opacity: 0.8;
+  animation: fr-twinkle 4s ease-in-out infinite;
+}
+
+/*
+ * Shooting stars — individual streaks (not a tiled pattern) that genuinely travel from one edge
+ * of the viewport to the opposite edge, each on its own angle/speed/delay via CSS custom
+ * properties set per-element. Long total cycle (--ss-cycle) with the actual flight compressed
+ * into roughly the first 12% of it, so each star is rare and brief, then a long pause — never a
+ * constant stream, never popping in mid-screen.
+ */
+@keyframes fr-shooting-star {
+  0% { transform: translate(var(--ss-x0), var(--ss-y0)) rotate(var(--ss-angle)); opacity: 0; }
+  1% { opacity: 1; }
+  11% { opacity: 1; }
+  13% { transform: translate(var(--ss-x1), var(--ss-y1)) rotate(var(--ss-angle)); opacity: 0; }
+  100% { transform: translate(var(--ss-x1), var(--ss-y1)) rotate(var(--ss-angle)); opacity: 0; }
+}
+.bg-shooting-star {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
+  animation-name: fr-shooting-star;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--ss-cycle, 9s);
+  animation-delay: var(--ss-delay, 0s);
+}
+
+/*
+ * Deliberately NOT gated behind `prefers-reduced-motion`. This dashboard's whole point is to
+ * look alive — that was the single most repeated, explicit request across many rounds — and an
+ * OS-level "reduce motion" toggle (which the user may not even know is on) was silently killing
+ * every one of these effects and freezing the planet physics mid-collision, which is exactly
+ * the "not animated at all" symptom being reported. Personal single-user tool, explicit intent
+ * wins over the inferred accessibility default here.
+ */

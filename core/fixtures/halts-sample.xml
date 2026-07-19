@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:ndaq="http://www.nasdaqtrader.com/">
+  <channel>
+    <title>NASDAQTrader.com</title>
+    <link>http://www.nasdaqtrader.com</link>
+    <description>NASDAQ Trade Halts</description>
+    <copyright>Copyright 2026. All rights reserved.</copyright>
+    <pubDate>Fri, 17 Jul 2026 17:11:35 GMT</pubDate>
+    <ttl>1</ttl>
+    <ndaq:numItems>47</ndaq:numItems>
+    <item>
+      <title>NIPG</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>12:12:03.316</ndaq:HaltTime>
+      <ndaq:IssueSymbol>NIPG</ndaq:IssueSymbol>
+      <ndaq:IssueName>NIP Group Inc. American Dep Sh</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>12:12:03</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>12:17:03</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">12:12:03.316</td><td valign="top">NIPG</td><td valign="top">NIP Group Inc. American Dep Sh</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">12:12:03                      </td><td valign="top">12:17:03                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>ACMM</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>12:11:02.240</ndaq:HaltTime>
+      <ndaq:IssueSymbol>ACMM</ndaq:IssueSymbol>
+      <ndaq:IssueName>Corgi ACMR 2x Daily ETF</ndaq:IssueName>
+      <ndaq:Market>Non NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>M</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>12:16:02</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>12:16:02</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">12:11:02.240</td><td valign="top">ACMM</td><td valign="top">Corgi ACMR 2x Daily ETF</td><td valign="top">Non NASDAQ</td><td valign="top">M</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">12:16:02                      </td><td valign="top">12:16:02                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>SDOT</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>11:53:54.943</ndaq:HaltTime>
+      <ndaq:IssueSymbol>SDOT</ndaq:IssueSymbol>
+      <ndaq:IssueName>Sadot Group Inc CS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>11:53:54</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>11:58:54</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">11:53:54.943</td><td valign="top">SDOT</td><td valign="top">Sadot Group Inc CS</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">11:53:54                      </td><td valign="top">11:58:54                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>LVLU</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>11:31:26.896</ndaq:HaltTime>
+      <ndaq:IssueSymbol>LVLU</ndaq:IssueSymbol>
+      <ndaq:IssueName>Lulus Fash Lnge Hldgs Cmn</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>11:31:26</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>11:36:26</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">11:31:26.896</td><td valign="top">LVLU</td><td valign="top">Lulus Fash Lnge Hldgs Cmn</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">11:31:26                      </td><td valign="top">11:36:26                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>BURU</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>11:28:28.724</ndaq:HaltTime>
+      <ndaq:IssueSymbol>BURU</ndaq:IssueSymbol>
+      <ndaq:IssueName>Nuburu, Inc.</ndaq:IssueName>
+      <ndaq:Market>AMEX</ndaq:Market>
+      <ndaq:ReasonCode>H11</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">11:28:28.724</td><td valign="top">BURU</td><td valign="top">Nuburu, Inc.</td><td valign="top">AMEX</td><td valign="top">H11</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>STFS</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>11:07:22.550</ndaq:HaltTime>
+      <ndaq:IssueSymbol>STFS</ndaq:IssueSymbol>
+      <ndaq:IssueName>Star Fash Clt Hldgs Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>11:07:22</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>11:17:23</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">11:07:22.550</td><td valign="top">STFS</td><td valign="top">Star Fash Clt Hldgs Ord A</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">11:07:22                      </td><td valign="top">11:17:23                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VIVK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:22:00.293</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VIVK</ndaq:IssueSymbol>
+      <ndaq:IssueName>Vivakor, Inc. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:22:00</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:27:00</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:22:00.293</td><td valign="top">VIVK</td><td valign="top">Vivakor, Inc. Cm St</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:22:00                      </td><td valign="top">10:27:00                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>STAK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:14:55.123</ndaq:HaltTime>
+      <ndaq:IssueSymbol>STAK</ndaq:IssueSymbol>
+      <ndaq:IssueName>STAK Inc. Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:14:55</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:19:55</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:14:55.123</td><td valign="top">STAK</td><td valign="top">STAK Inc. Ord A</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:14:55                      </td><td valign="top">10:19:55                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>PLAG</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:14:01.866</ndaq:HaltTime>
+      <ndaq:IssueSymbol>PLAG</ndaq:IssueSymbol>
+      <ndaq:IssueName>Planet Green Holdings Corp. Common Stock</ndaq:IssueName>
+      <ndaq:Market>AMEX</ndaq:Market>
+      <ndaq:ReasonCode>M</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:19:01</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:19:01</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:14:01.866</td><td valign="top">PLAG</td><td valign="top">Planet Green Holdings Corp. Common Stock</td><td valign="top">AMEX</td><td valign="top">M</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:19:01                      </td><td valign="top">10:19:01                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VIVK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:13:18.436</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VIVK</ndaq:IssueSymbol>
+      <ndaq:IssueName>Vivakor, Inc. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:13:18</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:18:18</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:13:18.436</td><td valign="top">VIVK</td><td valign="top">Vivakor, Inc. Cm St</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:13:18                      </td><td valign="top">10:18:18                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>STAK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:09:37.836</ndaq:HaltTime>
+      <ndaq:IssueSymbol>STAK</ndaq:IssueSymbol>
+      <ndaq:IssueName>STAK Inc. Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:09:37</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:14:37</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:09:37.836</td><td valign="top">STAK</td><td valign="top">STAK Inc. Ord A</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:09:37                      </td><td valign="top">10:14:37                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>NVVE</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:08:27.316</ndaq:HaltTime>
+      <ndaq:IssueSymbol>NVVE</ndaq:IssueSymbol>
+      <ndaq:IssueName>Nuvve Holding Corp. Cmn Stk</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:08:27</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:13:27</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:08:27.316</td><td valign="top">NVVE</td><td valign="top">Nuvve Holding Corp. Cmn Stk</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:08:27                      </td><td valign="top">10:13:27                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VEEE</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:04:58.800</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VEEE</ndaq:IssueSymbol>
+      <ndaq:IssueName>Twin Vee PowerCats Co. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:04:58</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:09:58</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:04:58.800</td><td valign="top">VEEE</td><td valign="top">Twin Vee PowerCats Co. Cm St</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:04:58                      </td><td valign="top">10:09:58                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>STAK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:04:04.380</ndaq:HaltTime>
+      <ndaq:IssueSymbol>STAK</ndaq:IssueSymbol>
+      <ndaq:IssueName>STAK Inc. Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>10:04:04</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:09:04</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">10:04:04.380</td><td valign="top">STAK</td><td valign="top">STAK Inc. Ord A</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">10:04:04                      </td><td valign="top">10:09:04                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VEEE</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:58:55.920</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VEEE</ndaq:IssueSymbol>
+      <ndaq:IssueName>Twin Vee PowerCats Co. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:58:55</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:03:55</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:58:55.920</td><td valign="top">VEEE</td><td valign="top">Twin Vee PowerCats Co. Cm St</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:58:55                      </td><td valign="top">10:03:55                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>NVVE</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:57:10.140</ndaq:HaltTime>
+      <ndaq:IssueSymbol>NVVE</ndaq:IssueSymbol>
+      <ndaq:IssueName>Nuvve Holding Corp. Cmn Stk</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:57:10</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>10:02:10</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:57:10.140</td><td valign="top">NVVE</td><td valign="top">Nuvve Holding Corp. Cmn Stk</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:57:10                      </td><td valign="top">10:02:10                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VEEE</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:53:40.200</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VEEE</ndaq:IssueSymbol>
+      <ndaq:IssueName>Twin Vee PowerCats Co. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:53:40</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:58:40</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:53:40.200</td><td valign="top">VEEE</td><td valign="top">Twin Vee PowerCats Co. Cm St</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:53:40                      </td><td valign="top">09:58:40                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>BUUU</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:48:46.083</ndaq:HaltTime>
+      <ndaq:IssueSymbol>BUUU</ndaq:IssueSymbol>
+      <ndaq:IssueName>BUUU Group Limited Cl A Ord Sh</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:48:46</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:53:46</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:48:46.083</td><td valign="top">BUUU</td><td valign="top">BUUU Group Limited Cl A Ord Sh</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:48:46                      </td><td valign="top">09:53:46                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>APLM</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:47:39.873</ndaq:HaltTime>
+      <ndaq:IssueSymbol>APLM</ndaq:IssueSymbol>
+      <ndaq:IssueName>Apollomics Inc Class A Ord Shs</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:47:39</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:52:39</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:47:39.873</td><td valign="top">APLM</td><td valign="top">Apollomics Inc Class A Ord Shs</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:47:39                      </td><td valign="top">09:52:39                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>STAK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:45:09.196</ndaq:HaltTime>
+      <ndaq:IssueSymbol>STAK</ndaq:IssueSymbol>
+      <ndaq:IssueName>STAK Inc. Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:45:09</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:55:09</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:45:09.196</td><td valign="top">STAK</td><td valign="top">STAK Inc. Ord A</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:45:09                      </td><td valign="top">09:55:09                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>QMLS</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:35:20.196</ndaq:HaltTime>
+      <ndaq:IssueSymbol>QMLS</ndaq:IssueSymbol>
+      <ndaq:IssueName>QumulusAI, Inc. Common Stock</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:35:20</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:40:20</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:35:20.196</td><td valign="top">QMLS</td><td valign="top">QumulusAI, Inc. Common Stock</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:35:20                      </td><td valign="top">09:40:20                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>STAK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:35:08.746</ndaq:HaltTime>
+      <ndaq:IssueSymbol>STAK</ndaq:IssueSymbol>
+      <ndaq:IssueName>STAK Inc. Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:35:08</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:40:08</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:35:08.746</td><td valign="top">STAK</td><td valign="top">STAK Inc. Ord A</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:35:08                      </td><td valign="top">09:40:08                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VIVK</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:34:10.556</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VIVK</ndaq:IssueSymbol>
+      <ndaq:IssueName>Vivakor, Inc. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:34:10</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:44:10</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:34:10.556</td><td valign="top">VIVK</td><td valign="top">Vivakor, Inc. Cm St</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:34:10                      </td><td valign="top">09:44:10                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>IOTR</title>
+      <pubDate>Fri, 17 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/17/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>09:30:17.163</ndaq:HaltTime>
+      <ndaq:IssueSymbol>IOTR</ndaq:IssueSymbol>
+      <ndaq:IssueName>iOThree Limited Ord Shares</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>LUDP</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>09:30:17</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:40:17</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/17/2026                    </td><td valign="top">09:30:17.163</td><td valign="top">IOTR</td><td valign="top">iOThree Limited Ord Shares</td><td valign="top">NASDAQ</td><td valign="top">LUDP</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">09:30:17                      </td><td valign="top">09:40:17                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>VIVK</title>
+      <pubDate>Thu, 16 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/16/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>VIVK</ndaq:IssueSymbol>
+      <ndaq:IssueName>Vivakor, Inc. Cm St</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T3</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>08:55:00</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>09:00:00</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/16/2026                    </td><td valign="top">19:50:00.000</td><td valign="top">VIVK</td><td valign="top">Vivakor, Inc. Cm St</td><td valign="top">NASDAQ</td><td valign="top">T3</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">08:55:00                      </td><td valign="top">09:00:00                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>EVLVW</title>
+      <pubDate>Thu, 16 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/16/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>16:05:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>EVLVW</ndaq:IssueSymbol>
+      <ndaq:IssueName>Evolv Tech Hldgs Wts</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>D</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate>07/17/2026</ndaq:ResumptionDate>
+      <ndaq:ResumptionQuoteTime>00:00:01</ndaq:ResumptionQuoteTime>
+      <ndaq:ResumptionTradeTime>00:00:01</ndaq:ResumptionTradeTime>
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/16/2026                    </td><td valign="top">16:05:00.000</td><td valign="top">EVLVW</td><td valign="top">Evolv Tech Hldgs Wts</td><td valign="top">NASDAQ</td><td valign="top">D</td><td valign="top"></td><td valign="top">07/17/2026                    </td><td valign="top">00:00:01                      </td><td valign="top">00:00:01                      </td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>SBEV</title>
+      <pubDate>Thu, 16 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/16/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>11:58:27.693</ndaq:HaltTime>
+      <ndaq:IssueSymbol>SBEV</ndaq:IssueSymbol>
+      <ndaq:IssueName>Splash Beverage Group, Inc.</ndaq:IssueName>
+      <ndaq:Market>AMEX</ndaq:Market>
+      <ndaq:ReasonCode>H11</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/16/2026                    </td><td valign="top">11:58:27.693</td><td valign="top">SBEV</td><td valign="top">Splash Beverage Group, Inc. </td><td valign="top">AMEX</td><td valign="top">H11</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>AMZE</title>
+      <pubDate>Mon, 13 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/13/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>12:04:31.713</ndaq:HaltTime>
+      <ndaq:IssueSymbol>AMZE</ndaq:IssueSymbol>
+      <ndaq:IssueName>Amaze Holdings, Inc.</ndaq:IssueName>
+      <ndaq:Market>AMEX</ndaq:Market>
+      <ndaq:ReasonCode>H11</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/13/2026                    </td><td valign="top">12:04:31.713</td><td valign="top">AMZE</td><td valign="top">Amaze Holdings, Inc.</td><td valign="top">AMEX</td><td valign="top">H11</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>OPFI.W</title>
+      <pubDate>Mon, 13 Jul 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>07/13/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>10:27:55.475</ndaq:HaltTime>
+      <ndaq:IssueSymbol>OPFI.W</ndaq:IssueSymbol>
+      <ndaq:IssueName>OppFi Inc. Warrants</ndaq:IssueName>
+      <ndaq:Market>NYSE</ndaq:Market>
+      <ndaq:ReasonCode>H11</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">07/13/2026                    </td><td valign="top">10:27:55.475</td><td valign="top">OPFI.W</td><td valign="top">OppFi Inc. Warrants</td><td valign="top">NYSE</td><td valign="top">H11</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>NCL</title>
+      <pubDate>Wed, 24 Jun 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>06/24/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>18:46:11.118</ndaq:HaltTime>
+      <ndaq:IssueSymbol>NCL</ndaq:IssueSymbol>
+      <ndaq:IssueName>Northann Corp. Common Stock</ndaq:IssueName>
+      <ndaq:Market>AMEX</ndaq:Market>
+      <ndaq:ReasonCode>H11</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">06/24/2026                    </td><td valign="top">18:46:11.118</td><td valign="top">NCL</td><td valign="top">Northann Corp. Common Stock</td><td valign="top">AMEX</td><td valign="top">H11</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>HCHL</title>
+      <pubDate>Thu, 11 Jun 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>06/11/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00.000</ndaq:HaltTime>
+      <ndaq:IssueSymbol>HCHL</ndaq:IssueSymbol>
+      <ndaq:IssueName>Happy City Holdings Limited</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">06/11/2026                    </td><td valign="top">19:50:00.000</td><td valign="top">HCHL</td><td valign="top">Happy City Holdings Limited</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>INHD</title>
+      <pubDate>Mon, 08 Jun 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>06/08/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>17:18:58.540</ndaq:HaltTime>
+      <ndaq:IssueSymbol>INHD</ndaq:IssueSymbol>
+      <ndaq:IssueName>Inno Holdings Inc.</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">06/08/2026                    </td><td valign="top">17:18:58.540</td><td valign="top">INHD</td><td valign="top">Inno Holdings Inc.</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>JDZG</title>
+      <pubDate>Thu, 04 Jun 2026 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>06/04/2026</ndaq:HaltDate>
+      <ndaq:HaltTime>17:15:41.963</ndaq:HaltTime>
+      <ndaq:IssueSymbol>JDZG</ndaq:IssueSymbol>
+      <ndaq:IssueName>JIADE LIMITED CL A OS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">06/04/2026                    </td><td valign="top">17:15:41.963</td><td valign="top">JDZG</td><td valign="top">JIADE LIMITED CL A OS</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>MAGH</title>
+      <pubDate>Thu, 04 Dec 2025 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>12/04/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>MAGH</ndaq:IssueSymbol>
+      <ndaq:IssueName>Magnitude International Ltd OS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">12/04/2025                    </td><td valign="top">19:50:00</td><td valign="top">MAGH</td><td valign="top">Magnitude International Ltd OS</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>MAMK</title>
+      <pubDate>Fri, 14 Nov 2025 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>11/14/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>MAMK</ndaq:IssueSymbol>
+      <ndaq:IssueName>MaxsMaking Inc.</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">11/14/2025                    </td><td valign="top">19:50:00</td><td valign="top">MAMK</td><td valign="top">MaxsMaking Inc.</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>MCTA</title>
+      <pubDate>Tue, 11 Nov 2025 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>11/11/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>MCTA</ndaq:IssueSymbol>
+      <ndaq:IssueName>Charming Medical Limit Cl A OS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">11/11/2025                    </td><td valign="top">19:50:00</td><td valign="top">MCTA</td><td valign="top">Charming Medical Limit Cl A OS</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>LAWR</title>
+      <pubDate>Wed, 22 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/22/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>LAWR</ndaq:IssueSymbol>
+      <ndaq:IssueName>Robot Consulting ADS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/22/2025                    </td><td valign="top">19:50:00</td><td valign="top">LAWR</td><td valign="top">Robot Consulting ADS</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>PC</title>
+      <pubDate>Thu, 16 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/16/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>PC</ndaq:IssueSymbol>
+      <ndaq:IssueName>Premium Catering Hold Ltd OS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/16/2025                    </td><td valign="top">19:50:00</td><td valign="top">PC</td><td valign="top">Premium Catering Hold Ltd OS</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>NUTR</title>
+      <pubDate>Wed, 08 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/08/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>NUTR</ndaq:IssueSymbol>
+      <ndaq:IssueName>Nusatrip Incorporated Comm Stk</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/08/2025                    </td><td valign="top">19:50:00</td><td valign="top">NUTR</td><td valign="top">Nusatrip Incorporated Comm Stk</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>EMPG</title>
+      <pubDate>Wed, 08 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/08/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>EMPG</ndaq:IssueSymbol>
+      <ndaq:IssueName>Empro Group Inc.</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/08/2025                    </td><td valign="top">19:50:00</td><td valign="top">EMPG</td><td valign="top">Empro Group Inc.</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>PLTS</title>
+      <pubDate>Fri, 03 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/03/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>PLTS</ndaq:IssueSymbol>
+      <ndaq:IssueName>Platinum Analytics Cymn Ord A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/03/2025                    </td><td valign="top">19:50:00</td><td valign="top">PLTS</td><td valign="top">Platinum Analytics Cymn Ord A</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>EFTY</title>
+      <pubDate>Fri, 03 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/03/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>EFTY</ndaq:IssueSymbol>
+      <ndaq:IssueName>Etoiles Capital Group Cl A OS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/03/2025                    </td><td valign="top">19:50:00</td><td valign="top">EFTY</td><td valign="top">Etoiles Capital Group Cl A OS</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>UCFI</title>
+      <pubDate>Wed, 01 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/01/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>11:28:10</ndaq:HaltTime>
+      <ndaq:IssueSymbol>UCFI</ndaq:IssueSymbol>
+      <ndaq:IssueName>CN Healthy Food Tech Group CS</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/01/2025                    </td><td valign="top">11:28:10</td><td valign="top">UCFI</td><td valign="top">CN Healthy Food Tech Group CS </td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>UCFIW</title>
+      <pubDate>Wed, 01 Oct 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>10/01/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>11:28:10</ndaq:HaltTime>
+      <ndaq:IssueSymbol>UCFIW</ndaq:IssueSymbol>
+      <ndaq:IssueName>CN Healthy Food Tech Warrant</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">10/01/2025                    </td><td valign="top">11:28:10</td><td valign="top">UCFIW</td><td valign="top">CN Healthy Food Tech Warrant</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>QMMM</title>
+      <pubDate>Fri, 26 Sep 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>09/26/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>19:50:00</ndaq:HaltTime>
+      <ndaq:IssueSymbol>QMMM</ndaq:IssueSymbol>
+      <ndaq:IssueName>QMMM Hldgs Ord Shs A</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">09/26/2025                    </td><td valign="top">19:50:00</td><td valign="top">QMMM</td><td valign="top">QMMM Hldgs Ord Shs A</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>OST</title>
+      <pubDate>Fri, 12 Sep 2025 04:00:00 GMT</pubDate>
+      <ndaq:HaltDate>09/12/2025</ndaq:HaltDate>
+      <ndaq:HaltTime>12:24:23</ndaq:HaltTime>
+      <ndaq:IssueSymbol>OST</ndaq:IssueSymbol>
+      <ndaq:IssueName>Ostin Tech Grp Co Ord Cl A Ord</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">09/12/2025                    </td><td valign="top">12:24:23</td><td valign="top">OST</td><td valign="top">Ostin Tech Grp Co Ord Cl A Ord</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+    <item>
+      <title>SVA</title>
+      <pubDate>Fri, 22 Feb 2019 05:00:00 GMT</pubDate>
+      <ndaq:HaltDate>02/22/2019</ndaq:HaltDate>
+      <ndaq:HaltTime>16:02:01</ndaq:HaltTime>
+      <ndaq:IssueSymbol>SVA</ndaq:IssueSymbol>
+      <ndaq:IssueName>Sinovac Biotech, Ltd Ord Shrs</ndaq:IssueName>
+      <ndaq:Market>NASDAQ</ndaq:Market>
+      <ndaq:ReasonCode>T12</ndaq:ReasonCode>
+      <ndaq:PauseThresholdPrice />
+      <ndaq:ResumptionDate />
+      <ndaq:ResumptionQuoteTime />
+      <ndaq:ResumptionTradeTime />
+      <description><![CDATA[<table width="100%" cellpadding="5"><tr><th align="left">Halt Date</th><th align="left">Halt Time</th><th align="left">Issue Symbol</th><th align="left">Issue Name</th><th align="left">Market</th><th align="left">Reason Code</th><th align="left">Pause Threshold Price</th><th align="left">Resumption Date</th><th align="left">Resumption Quote Time</th><th align="left">Resumption Trade Time</th></tr><tr><td valign="top">02/22/2019                    </td><td valign="top">16:02:01</td><td valign="top">SVA</td><td valign="top">Sinovac Biotech, Ltd Ord Shrs</td><td valign="top">NASDAQ</td><td valign="top">T12</td><td valign="top"></td><td valign="top"></td><td valign="top"></td><td valign="top"></td></tr></table>]]></description>
+    </item>
+  </channel>
+</rss>

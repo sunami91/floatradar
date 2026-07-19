@@ -1,0 +1,111 @@
+export interface RvRung {
+  t: string; // ISO
+  rv: number;
+}
+
+export interface PriceChangeWindows {
+  m5: number;
+  m30: number;
+  h1: number;
+  day: number;
+}
+
+export interface TickerView {
+  sym: string;
+  rank: number;
+  price: number | null;
+  changePct: number | null;
+  floatM: number | null;
+  floatUnknown: boolean;
+  marketCapM: number | null;
+  tag: "BLAZING" | "HOT" | "WATCHING";
+  heat: number;
+  volatility: number;
+  halted: boolean;
+  rvLadder: RvRung[];
+  news: { headline: string; url: string; ageMin: number } | null;
+  excluded: boolean;
+  excludeReason: string | null;
+  priceChangeWindows: PriceChangeWindows;
+}
+
+export type AgentId = "rv-surge" | "news-watch" | "halt-tracker" | "volume-tracker";
+
+export interface AgentFlag {
+  sym: string;
+  metric: string;
+}
+
+export interface AgentSummary {
+  id: AgentId;
+  name: string;
+  category: string;
+  description: string;
+  status: "online" | "idle";
+  lastRunAt: string | null;
+  flagged: AgentFlag[];
+}
+
+export interface Candidate {
+  sym: string;
+  score: number;
+  price: number | null;
+  changePct: number | null;
+  contributingAgents: AgentId[];
+  reason: string;
+}
+
+export interface Comet {
+  sym: string;
+  volume: number;
+  price: number | null;
+  changePct: number | null;
+  isHalted: boolean;
+  haltedAt: string | null;
+}
+
+export interface RvPoint {
+  t: string;
+  rv: number;
+}
+
+export interface GravityBody {
+  sym: string;
+  rvSeries: RvPoint[];
+  price: number | null;
+  changePct: number | null;
+}
+
+export interface NewsStar {
+  sym: string;
+  headline: string;
+  url: string;
+  timestamp: string;
+  priceImpact: number | null;
+}
+
+export interface VisualsSnapshot {
+  comets: Comet[];
+  gravity: GravityBody[];
+  news: NewsStar[];
+}
+
+export interface Snapshot {
+  hot: TickerView[];
+  agents: AgentSummary[];
+  candidates: Candidate[];
+  visuals: VisualsSnapshot;
+}
+
+export interface LiveMessage {
+  type: "snapshot";
+  data: Snapshot;
+}
+
+export interface PublicConfig {
+  floatCapM: number;
+  hotDeltaRv: number;
+  blazingRv: number;
+  alertCooldownMin: number;
+  pollSecs: number;
+}

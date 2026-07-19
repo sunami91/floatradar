@@ -1,0 +1,10 @@
+{
+  "floatCapM": 20,
+  "pollSecs": 90,
+  "haltPollSecs": 60,
+  "hotDeltaRv": 20,
+  "blazingRv": 100,
+  "alertCooldownMin": 30,
+  "tz": "Europe/London",
+  "marketTz": "America/New_York"
+}
