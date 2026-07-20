@@ -65,19 +65,35 @@ export async function enrichQuotes(symbols: string[]): Promise<DiscoveredQuote[]
   }));
 }
 
+export interface TickerProfile {
+  floatShares: number | null;
+  sector: string | null;
+  industry: string | null;
+}
+
 /**
- * quote() doesn't carry floatShares (confirmed against yahoo-finance2 v4's
- * schema) — only quoteSummary's defaultKeyStatistics module has it. Called
+ * quote() carries neither floatShares nor sector (confirmed against
+ * yahoo-finance2 v4's schema) — they live in quoteSummary's
+ * defaultKeyStatistics and assetProfile modules respectively. Both modules are
+ * requested in a single call so sector costs no extra request. Called
  * per-symbol, but only on a 24h cache miss (see float.ts), so in practice
  * this runs once per ticker per day, not every cycle.
  */
-export async function fetchFloatShares(symbol: string): Promise<number | null> {
+export async function fetchTickerProfile(symbol: string): Promise<TickerProfile> {
   try {
     const qs = await yahooCall(`quoteSummary(${symbol})`, () =>
-      yahooFinance.quoteSummary(symbol, { modules: ["defaultKeyStatistics"] })
+      yahooFinance.quoteSummary(symbol, { modules: ["defaultKeyStatistics", "assetProfile"] })
     );
-    return qs.defaultKeyStatistics?.floatShares ?? null;
+    return {
+      floatShares: qs.defaultKeyStatistics?.floatShares ?? null,
+      sector: qs.assetProfile?.sector ?? null,
+      industry: qs.assetProfile?.industry ?? null,
+    };
   } catch {
-    return null;
+    return { floatShares: null, sector: null, industry: null };
   }
+}
+
+export async function fetchFloatShares(symbol: string): Promise<number | null> {
+  return (await fetchTickerProfile(symbol)).floatShares;
 }

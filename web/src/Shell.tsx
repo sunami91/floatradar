@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, Radar as RadarIcon, Radio, Telescope } from "lucide-react";
+import { Bot, Orbit, Radar as RadarIcon, Radio, Telescope } from "lucide-react";
 import { useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { GalaxyBackdrop } from "./components/GalaxyBackdrop.js";
@@ -9,6 +9,7 @@ import type { DashboardData } from "./useDashboardData.js";
 
 const NAV = [
   { to: "/observatory", label: "Observatory", icon: Telescope, end: true },
+  { to: "/galaxy", label: "Galaxy Map", icon: Orbit, end: true },
   { to: "/agents", label: "Agents", icon: Bot, end: false },
 ];
 

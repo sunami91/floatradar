@@ -1,4 +1,4 @@
-import type { AgentId, AgentSummary, Candidate, LiveMessage, PublicConfig, TickerView, VisualsSnapshot } from "./types.js";
+import type { AgentId, AgentSummary, Candidate, GalaxySnapshot, LiveMessage, PublicConfig, TickerView, VisualsSnapshot } from "./types.js";
 
 export async function fetchConfig(): Promise<PublicConfig> {
   const res = await fetch("/api/config");
@@ -34,6 +34,30 @@ export async function fetchVisuals(): Promise<VisualsSnapshot> {
   const res = await fetch("/api/visuals");
   if (!res.ok) throw new Error(`GET /api/visuals ${res.status}`);
   return res.json();
+}
+
+export async function fetchGalaxy(): Promise<GalaxySnapshot> {
+  const res = await fetch("/api/galaxy");
+  if (!res.ok) throw new Error(`GET /api/galaxy ${res.status}`);
+  return res.json();
+}
+
+export interface AddTickerResult {
+  ok: boolean;
+  sym: string;
+  sector: string | null;
+  reason?: string;
+}
+
+/** Manually add a ticker to today's watch set. 422 carries a user-safe reason. */
+export async function addTicker(symbol: string): Promise<AddTickerResult> {
+  const res = await fetch("/api/watch", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ symbol }),
+  });
+  if (res.status === 422 || res.ok) return res.json();
+  throw new Error(`POST /api/watch ${res.status}`);
 }
 
 const RECONNECT_DELAY_MS = 3000;

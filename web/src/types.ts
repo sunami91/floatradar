@@ -92,6 +92,45 @@ export interface VisualsSnapshot {
   news: NewsStar[];
 }
 
+/** Mirrors server/src/galaxy.ts — the sector-grouped star map. */
+export interface NewsMoon {
+  headline: string;
+  url: string;
+  timestamp: string;
+  ageMin: number;
+}
+
+export interface Star {
+  sym: string;
+  price: number | null;
+  changePct: number | null;
+  rv: number;
+  heat: number;
+  floatM: number | null;
+  floatUnknown: boolean;
+  tag: "BLAZING" | "HOT" | "WATCHING";
+  volatility: number;
+  halted: boolean;
+  excluded: boolean;
+  excludeReason: string | null;
+  moons: NewsMoon[];
+}
+
+export interface StarSystem {
+  sector: string;
+  stars: Star[];
+  totalHeat: number;
+  peakHeat: number;
+  hotCount: number;
+  blazingCount: number;
+}
+
+export interface GalaxySnapshot {
+  systems: StarSystem[];
+  generatedAt: string;
+  unclassified: number;
+}
+
 export interface Snapshot {
   hot: TickerView[];
   agents: AgentSummary[];

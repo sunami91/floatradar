@@ -217,3 +217,69 @@
  * the "not animated at all" symptom being reported. Personal single-user tool, explicit intent
  * wins over the inferred accessibility default here.
  */
+
+/*
+ * Galaxy map labels. These are CSS2DRenderer elements — Three.js positions them
+ * from their body's world transform each frame, so they track orbiting planets
+ * without React re-rendering. pointer-events stay off so clicks fall through to
+ * the canvas raycaster underneath.
+ */
+/*
+ * Sector names are set like astronomical chart labels rather than UI text:
+ * condensed caps, wide tracking, light weight. The wide tracking is what sells
+ * it — star charts letter-space their designations, and it also stops long
+ * names like "Communication Services" reading as a heavy block against the
+ * starfield.
+ *
+ * The glow is tinted per sun state (see fr-sys-*), so the label carries the
+ * same signal as the star it names.
+ */
+.fr-sys-label {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  /* Trailing letter-space would otherwise push centred text off-centre. */
+  padding-left: 0.26em;
+  text-transform: uppercase;
+  color: #eef3fb;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.15;
+  pointer-events: none;
+  user-select: none;
+  text-shadow:
+    0 0 14px rgba(0, 0, 0, 0.95),
+    0 0 4px rgba(0, 0, 0, 1),
+    0 0 22px var(--fr-label-glow, rgba(120, 170, 255, 0.55));
+}
+
+.fr-sys-quiet {
+  --fr-label-glow: rgba(110, 175, 235, 0.5);
+}
+.fr-sys-warm {
+  --fr-label-glow: rgba(255, 190, 110, 0.6);
+}
+.fr-sys-flaring {
+  --fr-label-glow: rgba(255, 120, 70, 0.7);
+  color: #fff1e6;
+}
+.fr-sys-supernova {
+  --fr-label-glow: rgba(228, 107, 255, 0.85);
+  color: #fdefff;
+  font-weight: 600;
+}
+
+.fr-tick-label {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 10px;
+  color: #e8ecf3;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 1);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.fr-tick-label.fr-dim {
+  color: #8a94a6;
+}

@@ -36,6 +36,8 @@ db.exec(`
     float_shares_m REAL,
     market_cap_m REAL,
     float_unknown INTEGER NOT NULL DEFAULT 0,
+    sector TEXT,
+    industry TEXT,
     cached_at TEXT NOT NULL
   );
 
@@ -68,3 +70,26 @@ db.exec(`
     fetched_at TEXT NOT NULL
   );
 `);
+
+/**
+ * CREATE TABLE IF NOT EXISTS won't add columns to a table that already exists,
+ * so databases created before a column was introduced need it patched in.
+ * Idempotent: checks the live schema and only adds what's missing.
+ */
+function addColumnIfMissing(table: string, column: string, type: string): boolean {
+  const cols = db.prepare<[], { name: string }>(`PRAGMA table_info(${table})`).all();
+  if (cols.some((c) => c.name === column)) return false;
+  db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
+  return true;
+}
+
+const sectorAdded = addColumnIfMissing("ticker_meta", "sector", "TEXT");
+addColumnIfMissing("ticker_meta", "industry", "TEXT");
+addColumnIfMissing("ticker_meta", "sector_checked_at", "TEXT");
+
+// Rows cached before sector existed are complete as far as the 24h TTL is
+// concerned, so they'd serve a null sector for a full day. Expire them once so
+// the next cycle refetches each ticker's profile; normal caching resumes after.
+if (sectorAdded) {
+  db.exec("UPDATE ticker_meta SET cached_at = '1970-01-01T00:00:00.000Z'");
+}

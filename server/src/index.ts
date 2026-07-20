@@ -4,12 +4,13 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
-import { FINNHUB_KEY, config } from "@floatradar/core";
+import { FINNHUB_KEY, addWatchedTicker, config } from "@floatradar/core";
 import { getAgent, runAgents, type AgentId } from "./agents.js";
 import { computeCandidates } from "./candidates.js";
 import { onCycle, startEngine } from "./engine.js";
 import { buildSignalStream, excludedList, hotList, tickerView } from "./view.js";
 import { getVisualsSnapshot } from "./visuals.js";
+import { getGalaxySnapshot } from "./galaxy.js";
 
 if (!FINNHUB_KEY) {
   console.warn("[server] FINNHUB_KEY not set — news enrichment disabled");
@@ -18,6 +19,7 @@ if (!FINNHUB_KEY) {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
+app.use(express.json());
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: "/live" });
 
@@ -73,6 +75,25 @@ app.get("/api/candidates", (_req, res) => {
 
 app.get("/api/visuals", (_req, res) => {
   res.json(getVisualsSnapshot());
+});
+
+app.get("/api/galaxy", (_req, res) => {
+  res.json(getGalaxySnapshot());
+});
+
+/** Manually add a ticker to today's watch set; it lands in its sector's system. */
+app.post("/api/watch", async (req, res) => {
+  const symbol = typeof req.body?.symbol === "string" ? req.body.symbol : "";
+  if (!symbol) {
+    res.status(400).json({ ok: false, reason: "symbol required" });
+    return;
+  }
+  try {
+    const result = await addWatchedTicker(symbol);
+    res.status(result.ok ? 200 : 422).json(result);
+  } catch (err) {
+    res.status(500).json({ ok: false, reason: err instanceof Error ? err.message : "add failed" });
+  }
 });
 
 // Serve the built dashboard statically once web/ has a production build (step 6+).

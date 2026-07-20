@@ -12,3 +12,5 @@ export type { HaltEvent } from "./halts.js";
 export { fetchLatestNews } from "./news.js";
 export type { NewsItem } from "./news.js";
 export { FINNHUB_KEY } from "./env.js";
+export { addWatchedTicker } from "./watch.js";
+export type { AddTickerResult } from "./watch.js";
