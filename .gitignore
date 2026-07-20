@@ -8,3 +8,6 @@ dist/
 *.db
 *.db-journal
 /data/
+.claude/settings.local.json
+web/tsconfig.tsbuildinfo
+*.tsbuildinfo
