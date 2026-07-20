@@ -89,10 +89,10 @@
 .fr-textswap-b { animation-name: fr-textswap-b; animation-duration: 6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
 
 /* Modern glass panel — much more transparent + a visible frosted sheen, replacing the old flat
-   solid panel. The previous version (0.55 alpha, faint border) barely read as "glass" at all.
-   Sharp corners (no radius) on purpose — deliberate contrast against the soft background. */
+   solid panel. Fill alpha (0.16) is half of the original 0.32 — pushed more transparent again on
+   request. Sharp corners (no radius) on purpose — deliberate contrast against the soft background. */
 .glass-panel {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01) 40%), rgba(16, 20, 29, 0.32);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01) 40%), rgba(16, 20, 29, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
   backdrop-filter: blur(22px) saturate(180%);
@@ -104,7 +104,7 @@
    against the viewport, just the transparency + blur + sheen so they read as part of the same
    glass layer as the content panels below them. */
 .glass-chrome {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 50%), rgba(16, 20, 29, 0.4);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 50%), rgba(16, 20, 29, 0.2);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
 }
@@ -115,8 +115,9 @@
  * be tuned independently:
  *   1. bg-vignette   — near-black base + one off-center soft glow
  *   2. bg-aurora      — blurred violet/teal/ember blobs pinned to the four corners only, faint
- *   3. bg-stars-*      — three star layers (dense/dim, sparse/mid, rare/bright), each drifting at
- *                        its own speed for a parallax feel
+ *   3. bg-stars-*      — three static star layers (dense/dim, sparse/mid, rare/bright), plus a
+ *                        handful of individually-blinking dots (bg-star-blink) sat on top that
+ *                        occasionally flare brighter, independently of each other
  *   4. bg-linework (svg) — thin constellation lines + orbital arcs, very low opacity
  *   5. bg-grain (svg)     — fine turbulence noise, blended over everything
  */
@@ -176,37 +177,31 @@
     radial-gradient(2px 2px at 25% 35%, #fff, transparent), radial-gradient(2px 2px at 70% 20%, #fff, transparent),
     radial-gradient(2px 2px at 45% 75%, #fff, transparent), radial-gradient(2px 2px at 85% 60%, #fff, transparent);
   background-size: 560px 560px;
-  opacity: 0.8;
-  animation: fr-twinkle 4s ease-in-out infinite;
+  opacity: 1;
 }
 
 /*
- * Shooting stars — individual streaks (not a tiled pattern) that genuinely travel from one edge
- * of the viewport to the opposite edge, each on its own angle/speed/delay via CSS custom
- * properties set per-element. Long total cycle (--ss-cycle) with the actual flight compressed
- * into roughly the first 12% of it, so each star is rare and brief, then a long pause — never a
- * constant stream, never popping in mid-screen.
+ * Individually-blinking stars — plain dots (not a tiled pattern) placed at fixed viewport
+ * percentages, each on its own cycle/delay via CSS custom properties set per-element. Spends
+ * almost the whole cycle at rest and only dips-then-flares in the final ~10%, so with staggered
+ * delays across the set they blink at different times, never in unison — like real scintillation
+ * rather than a synchronized pulse.
  */
-@keyframes fr-shooting-star {
-  0% { transform: translate(var(--ss-x0), var(--ss-y0)) rotate(var(--ss-angle)); opacity: 0; }
-  1% { opacity: 1; }
-  11% { opacity: 1; }
-  13% { transform: translate(var(--ss-x1), var(--ss-y1)) rotate(var(--ss-angle)); opacity: 0; }
-  100% { transform: translate(var(--ss-x1), var(--ss-y1)) rotate(var(--ss-angle)); opacity: 0; }
+@keyframes fr-star-blink {
+  0%, 88%, 100% { opacity: 1; transform: scale(1); }
+  92% { opacity: 0.12; transform: scale(0.5); }
+  95% { opacity: 1; transform: scale(1.5); }
 }
-.bg-shooting-star {
+.bg-star-blink {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 140px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
-  animation-name: fr-shooting-star;
-  animation-timing-function: linear;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px 1px rgba(255, 255, 255, 0.9), 0 0 8px 2px rgba(255, 255, 255, 0.5);
+  animation-name: fr-star-blink;
+  animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  animation-duration: var(--ss-cycle, 9s);
-  animation-delay: var(--ss-delay, 0s);
+  animation-duration: var(--blink-cycle, 7s);
+  animation-delay: var(--blink-delay, 0s);
 }
 
 /*

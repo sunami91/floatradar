@@ -171,6 +171,13 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
 
           {paths.map((p) => {
             const dimmed = hoverSym != null && hoverSym !== p.sym;
+            const isHovered = hoverSym === p.sym;
+            // Idle glow (nothing hovered) is half the strength of the hover glow — halved blur
+            // radii, same color/opacity — so the resting chart reads calmer while hovering a
+            // ticker still lights its line up exactly as strongly as before.
+            const glow = isHovered
+              ? `drop-shadow(0 0 1.5px ${p.color}) drop-shadow(0 0 3.5px ${p.color}99)`
+              : `drop-shadow(0 0 0.75px ${p.color}) drop-shadow(0 0 1.75px ${p.color}99)`;
             return (
               <g key={p.sym} onMouseEnter={() => setHoverSym(p.sym)} onMouseLeave={() => setHoverSym(null)} style={{ cursor: "pointer" }}>
                 <path
@@ -178,13 +185,13 @@ export function GravityWell({ bodies }: { bodies: GravityBody[] }) {
                   d={p.d}
                   fill="none"
                   stroke={p.color}
-                  strokeWidth={hoverSym === p.sym ? 2.5 : 1.5}
+                  strokeWidth={isHovered ? 2.5 : 1.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   opacity={dimmed ? 0.25 : 0.95}
                   style={{
-                    transition: "opacity 150ms, stroke-width 150ms",
-                    filter: dimmed ? undefined : `drop-shadow(0 0 1.5px ${p.color}) drop-shadow(0 0 3.5px ${p.color}99)`,
+                    transition: "opacity 150ms, stroke-width 150ms, filter 150ms",
+                    filter: dimmed ? undefined : glow,
                   }}
                 />
                 {/* Per-reading dots along the line — only for the hovered/selected series, so the

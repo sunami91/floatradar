@@ -1,32 +1,43 @@
-interface ShootingStar {
-  x0: string;
-  y0: string;
-  x1: string;
-  y1: string;
-  angle: string;
+interface BlinkStar {
+  x: string;
+  y: string;
+  size: number;
   cycle: string;
   delay: string;
 }
 
-// Six streaks, each crossing the full viewport on its own diagonal, angle pre-computed to match
-// its own start->end direction (so the streak's gradient points the way it's actually traveling).
-// Long, staggered delays keep them rare — this is meant to read as occasional shooting stars, not
-// a shower.
-const SHOOTING_STARS: ShootingStar[] = [
-  { x0: "-15vw", y0: "-10vh", x1: "115vw", y1: "65vh", angle: "18deg", cycle: "8s", delay: "0s" },
-  { x0: "115vw", y0: "-5vh", x1: "-15vw", y1: "55vh", angle: "165deg", cycle: "11s", delay: "2.5s" },
-  { x0: "-15vw", y0: "20vh", x1: "115vw", y1: "50vh", angle: "7deg", cycle: "9.5s", delay: "5s" },
-  { x0: "115vw", y0: "85vh", x1: "-15vw", y1: "15vh", angle: "197deg", cycle: "13s", delay: "1.2s" },
-  { x0: "35vw", y0: "-10vh", x1: "125vw", y1: "75vh", angle: "28deg", cycle: "10s", delay: "7.5s" },
-  { x0: "110vw", y0: "45vh", x1: "-20vw", y1: "70vh", angle: "174deg", cycle: "12s", delay: "4s" },
+// Hand-placed points across the viewport (percentage, not tied to the bg-stars-bright tile) that
+// flash independently on their own randomized cycle/delay — reads as scattered, occasional
+// scintillation ("like actual stars") rather than the whole starfield flashing in unison.
+const BLINK_STARS: BlinkStar[] = [
+  { x: "48%", y: "41%", size: 2.4, cycle: "6s", delay: "5.2s" },
+  { x: "47%", y: "58%", size: 2.3, cycle: "8.4s", delay: "2.7s" },
+  { x: "62%", y: "31%", size: 2, cycle: "6.2s", delay: "3.3s" },
+  { x: "40%", y: "49%", size: 2.3, cycle: "6.8s", delay: "3.7s" },
+  { x: "69%", y: "66%", size: 2.2, cycle: "9.4s", delay: "3.5s" },
+  { x: "85%", y: "30%", size: 2, cycle: "8.7s", delay: "3.7s" },
+  { x: "60%", y: "17%", size: 2.5, cycle: "8.2s", delay: "1.2s" },
+  { x: "35%", y: "56%", size: 1.7, cycle: "8.5s", delay: "0s" },
+  { x: "43%", y: "71%", size: 2.3, cycle: "7.7s", delay: "0.3s" },
+  { x: "33%", y: "24%", size: 2, cycle: "6.5s", delay: "5.3s" },
+  { x: "78%", y: "72%", size: 2, cycle: "6.1s", delay: "0.1s" },
+  { x: "12%", y: "40%", size: 1.9, cycle: "7.7s", delay: "1.5s" },
+  { x: "24%", y: "10%", size: 2.2, cycle: "9.5s", delay: "1s" },
+  { x: "35%", y: "76%", size: 2, cycle: "7.8s", delay: "0.6s" },
+  { x: "81%", y: "16%", size: 2.1, cycle: "8.5s", delay: "2.7s" },
+  { x: "90%", y: "90%", size: 2.3, cycle: "6.6s", delay: "0.8s" },
+  { x: "52%", y: "30%", size: 2, cycle: "8.2s", delay: "0.8s" },
+  { x: "24%", y: "72%", size: 2.3, cycle: "8.7s", delay: "4.5s" },
+  { x: "64%", y: "78%", size: 2.3, cycle: "9.2s", delay: "3s" },
+  { x: "8%", y: "66%", size: 1.9, cycle: "8.8s", delay: "0.2s" },
 ];
 
 /**
  * Fixed, full-viewport background rendered once behind the whole app. Layers: vignette, corner
- * aurora bleeds, three static star textures, genuine edge-to-edge shooting stars, faint
- * constellation linework, and fine grain — each a separate div/svg so they can be tuned
- * independently. Decorative only (aria-hidden, pointer-events none), so it never competes with
- * real content for interaction.
+ * aurora bleeds, three static star textures plus a handful of individually-blinking stars sat on
+ * top of them, faint constellation linework, and fine grain — each a separate div/svg so they
+ * can be tuned independently. Decorative only (aria-hidden, pointer-events none), so it never
+ * competes with real content for interaction.
  */
 export function GalaxyBackdrop() {
   return (
@@ -47,19 +58,20 @@ export function GalaxyBackdrop() {
       <div className="bg-stars bg-stars-mid" />
       <div className="bg-stars bg-stars-bright" />
 
-      {SHOOTING_STARS.map((s, i) => (
+      {/* A handful of the static stars above occasionally flare brighter then fade back — no
+          group movement, just scattered, independently-timed scintillation. */}
+      {BLINK_STARS.map((s, i) => (
         <div
           key={i}
-          className="bg-shooting-star"
+          className="bg-star-blink"
           style={
             {
-              "--ss-x0": s.x0,
-              "--ss-y0": s.y0,
-              "--ss-x1": s.x1,
-              "--ss-y1": s.y1,
-              "--ss-angle": s.angle,
-              "--ss-cycle": s.cycle,
-              "--ss-delay": s.delay,
+              left: s.x,
+              top: s.y,
+              width: s.size,
+              height: s.size,
+              "--blink-cycle": s.cycle,
+              "--blink-delay": s.delay,
             } as React.CSSProperties
           }
         />

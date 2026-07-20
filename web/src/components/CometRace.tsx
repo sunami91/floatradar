@@ -331,11 +331,15 @@ function CometRaceImpl({ comets }: { comets: Comet[] }) {
                 <div className="absolute top-1/2 -translate-y-1/2" style={{ left: `${comet.progress * 96}%` }}>
                   {comet.isHalted && (
                     <div className="comet-ice-trail absolute right-full top-1/2 -translate-y-1/2 flex items-center gap-1 pr-1.5">
+                      {/* pi=4 sits closest to the comet head (rightmost), pi=0 farthest out
+                          (leftmost). Delay is reversed (4-pi) so the shard nearest the head
+                          twinkles first and the sequence reads as passing right -> left, away
+                          from the head toward the tail. */}
                       {[0, 1, 2, 3, 4].map((pi) => (
                         <span
                           key={pi}
                           className="fr-twinkle block"
-                          style={{ filter: "drop-shadow(0 0 1.5px #9fdcff)", animationDuration: "1.3s", animationDelay: `${pi * 0.13}s` }}
+                          style={{ filter: "drop-shadow(0 0 1.5px #9fdcff)", animationDuration: "1.3s", animationDelay: `${(4 - pi) * 0.13}s` }}
                         >
                           <IceShard size={5 + (pi % 3) * 2} rotate={pi * 47} />
                         </span>
